@@ -250,92 +250,55 @@
 #   The mesh shares verdicts. The mesh never shares people.
 #
 # ═══════════════════════════════════════════════════════════════════════════
-# 5. AEON — THE OWNER'S PERSONAL RIYU
+# 5. AEON — ONE PRIVATE EQUAL-PRIVILEGE RIYU INSTANCE (AUTHOR'S DEPLOYMENT)
 # ═══════════════════════════════════════════════════════════════════════════
 #
 # What:
-#   AEON is The Owner's personal RIYU. It is the private, full-stack
-#   implementation of the ARCHON architecture. Unlike SELIN (which is
-#   pure Rust, standalone, local-only), AEON is the complete 7-layer
-#   polyglot stack with all services running:
+#   AEON is simply the author's personal RIYU deployment — an equal-privilege
+#   peer on the mesh, NOT a central controller or mothership. It separates
+#   private user cargo (personal notes, research corpus, private API keys,
+#   local provider configs) from the public open-source engine (SELIN).
 #
-#   - Rust core (chiral invariant, FFI, identity crypto)
-#   - Go gateway (P2P mesh, auth, IPC routing, stream bridging)
-#   - Elixir runtime (supervision tree, WebSocket hub, portal backend)
-#   - C native (AVX2 SIMD batch χ computation)
-#   - Lean 4 formal proofs (ChiralInvariant, PerfectSO, LeanCore)
-#   - Python ML (hallucination detection, SPARC eval, reranking)
-#   - TypeScript portal (React + Vite 8, WebSocket dashboard)
+#   Core engine capabilities currently incubated in the author's personal
+#   stack (vector memory, knowledge graph indexing, multi-agent orchestration,
+#   P2P gossip, formal verification bridges) are intended to be cleanly
+#   upstreamed into public SELIN so that every operator receives full engine
+#   parity without depending on any private repository.
 #
-#   AEON also integrates external services:
-#   - Supabase (Postgres + file storage for project metadata, proof state)
-#   - Qdrant (vector database for conversation memory and knowledge)
-#   - SQLCipher (encrypted audit log storage)
-#   - Multi-provider LLM mesh (cloud APIs: OpenAI, Anthropic, Google, etc.)
+#   Repository: Mega-Therion/chyren-aeon (PRIVATE — personal state & staging)
+#   License: Private personal deployment
 #
-#   Repository: Mega-Therion/chyren-aeon (PRIVATE)
-#   License: None (proprietary, personal use)
+# Zero Founder Privilege Invariant:
+#   AEON holds ZERO root override keys, ZERO elevated consensus weight, and
+#   ZERO orchestration authority over any other RIYU. Any operator running
+#   SELIN can deploy local memory, multi-provider gateways, formal verifiers,
+#   and peer mesh connections independently. If the author's personal node
+#   disappears permanently, every other RIYU continues operating identically.
 #
-# Why:
-#   AEON exists because the owner needs a personal sovereign intelligence
-#   orchestrator that goes beyond what SELIN provides. SELIN is a
-#   standalone local node. AEON is an orchestrator of orchestrators —
-#   it coordinates multiple RIYUs, leverages cloud LLMs for maximum
-#   capability, maintains a knowledge graph and vector memory, and runs
-#   formal mathematical proofs. It is the most capable RIYU in the mesh.
-#
-#   AEON is the owner's personal assistant, knowledge base, and
-#   governance engine. It holds the keys to their digital life: API keys,
-#   conversation history, knowledge graphs, project metadata. This is
-#   why the air gap is critical — all of that data must remain private.
-#
-# Who it's for:
-#   The Owner. Specifically. Personally. Not for distribution, not for
-#   sharing, not for open-sourcing. AEON is a single RIYU operated by a
-#   single person. Its data, configurations, and identity are private.
-#
-# What AEON contains that SELIN does NOT:
-#   ✓ Multi-provider LLM mesh (cloud APIs)
-#   ✓ Qdrant vector embeddings (conversation memory)
-#   ✓ Zettelkasten knowledge graph (.chyren/knowledge/)
-#   ✓ Supabase integration (project metadata, proof state, file index)
-#   ✓ SQLCipher encrypted audit logs
-#   ✓ Go gateway with P2P mesh networking
-#   ✓ Elixir runtime with WebSocket hub
-#   ✓ C AVX2 SIMD batch computation
-#   ✓ Lean 4 formal proofs (mathematical verification of the architecture)
-#   ✓ Python ML verification pipeline (hallucination detection, SPARC)
-#   ✓ React portal with Vite 8 and WebSocket dashboard
-#   ✓ 7-gate CI/CD pipeline (one gate per layer)
-#   ✓ Personal data: API keys, provider configs, identity seals, audit logs
-#
-# What SELIN contains that AEON does NOT:
-#   Nothing. SELIN is a subset of AEON's architecture. AEON has everything
-#   SELIN has, plus more. The relationship is one-way: SELIN is derived
-#   from AEON by stripping personal data and reducing to a standalone
-#   Rust binary.
+# Strict Private Boundary (what stays private in any personal deployment):
+#   ✓ Personal data: API keys, provider configs, private identity seals
+#   ✓ Private Qdrant vector embeddings & conversation memory
+#   ✓ Private Zettelkasten / personal notes & unpublished drafts
+#   ✓ Private encrypted audit logs & personal infrastructure endpoints
 #
 # ═══════════════════════════════════════════════════════════════════════════
-# 6. THE RELATIONSHIP — HOW THEY FIT TOGETHER
+# 6. THE RELATIONSHIP — EQUAL PEERS ON ONE OPEN BLUEPRINT
 # ═══════════════════════════════════════════════════════════════════════════
 #
-# The hierarchy:
+# The structure (flat peer federation, not a hierarchy):
 #
-#   ARCHON (architecture)
-#     ├── SELIN (distribution — the open-source package)
-#     │     └── RIYU (each person's unique instance)
-#     │           ├── user2's RIYU
-#     │           ├── user3's RIYU
-#     │           ├── userN's RIYU
-#     │           └── AEON (the owner's personal RIYU — full-stack)
-#     │
-#     └── AEON (direct implementation — the full 7-layer stack)
+#   ARCHON / S.A.M.O. (open specification & leaderless mesh protocol)
+#     └── SELIN (open-source distribution — full sovereign runtime blueprint)
+#           ├── RIYU_0 (author's private instance — equal peer, zero privilege)
+#           ├── RIYU_1 (operator 1's private instance — equal peer)
+#           ├── RIYU_2 (operator 2's private instance — equal peer)
+#           └── RIYU_N (operator N's private instance — equal peer)
 #
-# Every RIYU runs the same SELIN core on the same ARCHON architecture.
-# AEON is the most capable RIYU because it runs the full stack with
-# external services. Other RIYUs run the standalone Rust binary with
-# local Ollama. But all RIYUs share the same governance math, the same
-# ADCCL gate, the same fail-closed philosophy.
+# Every operator downloads the same open-source SELIN blueprint, initializes
+# their own unique cryptographic identity (`selin init`), stores only their
+# own private state locally, and participates on the mesh as an equal peer.
+# All peers share the same governance math, fail-closed gates, and open
+# verification protocol — with zero central authority.
 #
 # The mesh:
 #

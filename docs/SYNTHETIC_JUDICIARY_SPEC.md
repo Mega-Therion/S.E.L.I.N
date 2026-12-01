@@ -41,30 +41,30 @@ It decouples **Provisional Immediate Circuit-Breaker Safety** from **Immutable L
 
 ---
 
-## ⚖️ Key Hardening Mechanics (Double Helix Breakthroughs)
+## ⚖️ Key Hardening Mechanics
 
 ### 1. Model Monoculture Defense (Layer 0)
-- **Problem:** Random sampling across 1,000 nodes running the same base model leads to correlated bias masquerading as a consensus.
+- **Problem:** Random sampling across 1,000 nodes running the same base model leads to correlated bias masquerading as consensus.
 - **Solution:** Every registered juror node tags its declared model lineage hash. The VRF selection algorithm enforces a **Lineage Quota** (max $\le 1/N$ jurors from the same model lineage).
 
 ### 2. Bifurcated Dual-Lane Ledger (Layer 2)
 - **Fast Lane (Provisional Circuit Breaker):** Sub-second local halt to stop harm in real time. Auto-expires after a set time window unless ratified.
-- **Slow Lane (Immutable Ratification):** Full formal Lean 4 type-checking and ZK-proof generation published to the `chy-bridge` blockchain ledger after the human challenge window closes.
+- **Slow Lane (Immutable Ratification):** Full formal Lean 4 type-checking and ZK-proof generation published to the append-only consensus ledger after the human challenge window closes.
 
 ### 3. Proof of Deductive Validity vs Proof of Fact (Layer 3)
 - Lean 4 and ZK-proofs prove that *if premises are A and rules are B, conclusion C follows with 100% mathematical certainty*.
-- Un-formalizable empirical evidence (witness facts, human context) is tracked on a separate **Fact Ledger** with explicit confidence scores, preventing "math-washing."
+- Un-formalizable empirical evidence (witness facts, human context) is tracked on a separate **Fact Ledger** with explicit confidence scores, preventing formal-looking rhetoric from disguising unverified premises.
 
 ---
 
-## 🛠️ Implementation Directives
+## 🛠️ Implementation Directives (Open-Engine Parity)
 
-1. **`chyren-selin` (ARCHON Open-Source)**:
-   - Contains the 3-Tier Defense Gate (`archon_kernel/src/three_tier_gate.rs`).
-   - Implements Layer 0 model lineage registration and Layer 1 VRF jury sampling.
+1. **`S.E.L.I.N.` (`archon_kernel`, Open-Source Reference Runtime)**:
+   - Houses the 3-Tier Defense Gate (`archon_kernel/src/three_tier_gate.rs`), `ADCCL` drift controller, Layer 0 model-lineage registration, Layer 1 VRF jury sampling, and the local ZK-deduction verifier interface.
+   - Zero dependency on any private founder node; every operator runs the full verification stack locally.
 
-2. **`chyren-aeon` (Private RIYU Core)**:
-   - Houses the shared `adccl-core` self-healing error correction loop and ZK-deduction verifier.
+2. **`MVPC-X` & `4Leibniz` (Open-Source Deterministic Verification Layer)**:
+   - Houses deterministic proof-checking kernels (Lean 4, SMT/CAS), SHA-256 witness generation, and Groth16 ZK verification (`zk_verify.py`).
 
-3. **Reference Architecture (Sovereign Orchestrator)**:
-   - Houses the locked Ring-0 Referee (`sovereign_mesh_gate.py`) and the `chy-bridge` blockchain ledger.
+3. **Private Operator Deployments (e.g., `AEON` or any citizen's `RIYU`)**:
+   - Contain strictly private user data, local credentials, and personal configuration — with equal protocol privilege on the mesh.

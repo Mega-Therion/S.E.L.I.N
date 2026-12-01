@@ -1,4 +1,4 @@
-# Chyren SELIN
+# S.E.L.I.N. — Sovereign Encrypted Localized Identity Nestor
 
 <p align="left">
   <a href="https://huggingface.co/datasets/ChyRho/chyren-selin"><img src="https://img.shields.io/badge/Hugging%20Face-ChyRho%2Fchyren--selin-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face Dataset"></a>
@@ -9,19 +9,21 @@
   <a href="https://x.com/_chyrho_"><img src="https://img.shields.io/badge/X-@__ChyRho__-000000?style=flat-square&logo=x&logoColor=white" alt="X"></a>
 </p>
 
-Local-first AI governance node and ARCHON runtime. Passphrase-derived encrypted store. Fail-closed gates. Formal artifact checks, when wanted, go through a local MVPC-X install. This repository does not itself run a Lean kernel.
+Open-source, local-first sovereign AI governance node and ARCHON runtime. Passphrase-derived encrypted store. Fail-closed gates. Formal artifact checks run locally through an optional MVPC-X install. Zero telemetry, zero central server, and zero founder privilege.
 
 ![SELIN Local-First Governance Boundary](docs/visuals/selin-local-governance.svg)
 
 ## System Role & Mission
 
-`chyren-selin` is the open, distributable build of the Chyren stack. The private engine is the repository [Aeon](https://github.com/Mega-Therion/Aeon). SELIN is meant to run on the user's own hardware: local-first, no telemetry, passphrase-derived encrypted SQLite store, and fail-closed capability gates.
+`S.E.L.I.N.` is the open-source, self-hosted reference distribution for minting an independent sovereign AI node (**RIYU** — *Reflect-It-Yourself Unit*) on any operator's own hardware: local-first, no telemetry, passphrase-derived encrypted SQLite store, and fail-closed capability gates.
+
+**Zero Founder Privilege & Open-Engine Parity:** Every operator who downloads `S.E.L.I.N.` and runs `selin init` owns a completely independent peer node with its own cryptographic identity, local state, and operator-chosen name. The author's private deployment ([Aeon](https://github.com/Mega-Therion/Aeon) / `Chyren`) holds only private personal data and local configuration — it has **zero** central orchestration authority, **zero** root override keys, and **zero** network coupling to any `S.E.L.I.N.` node.
 
 ## What is actually checked
 
-`cargo test --locked` covers the ARCHON kernel: the three-tier gate, the ADCCL govern loop, the identity basepoint, and the risk and verifier modules. `npm test` covers the local Node bridge. A passing test means that gate behaved as the test wrote it. It does not mean a model told the truth, and it does not mean a private AEON memory store is in this tree. Personal memory stays in the private core. See `docs/AIR_GAP_POLICY.md`.
+`cargo test --locked` covers the ARCHON kernel: the three-tier gate, the ADCCL govern loop, the identity basepoint, and the risk and verifier modules. `npm test` covers the local Node bridge. A passing test means that gate behaved as the test wrote it. It does not mean a model told the truth, and it does not include any author's private memory store. Personal memory stays strictly local to each operator's node. See `docs/AIR_GAP_POLICY.md`.
 
-The public site is [chyren-selin-chyrho.vercel.app](https://chyren-selin-chyrho.vercel.app). The product name in the docs is Chyren-Archon. The GitHub repository is **S.E.L.I.N** (Sovereign Encrypted Localized Identity Nestor; renamed from `chyren-selin`, and old URLs redirect).
+The public site is [chyren-selin-chyrho.vercel.app](https://chyren-selin-chyrho.vercel.app). The open runtime name in the docs is **S.E.L.I.N. / ARCHON**. The GitHub repository is **S.E.L.I.N** (renamed from `chyren-selin`, and old URLs redirect).
 
 ## Core Architectural Invariants
 

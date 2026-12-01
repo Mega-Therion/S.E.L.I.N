@@ -61,7 +61,7 @@ export function handle(req, res) {
     // This deployment runs the gate formula on scores the caller supplies. It runs no verifier and no model,
     // so it does not claim an armed control loop.
     send(res, 200, {
-      app: 'Chyren Archon-SELIN Sovereign Engine',
+      app: 'SELIN Archon Sovereign Node',
       platform: 'Vercel Serverless',
       adccl: 'formula-only',
       gate: {

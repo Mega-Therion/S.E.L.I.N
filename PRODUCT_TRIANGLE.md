@@ -1,33 +1,33 @@
-# Product triangle — Chyren-Archon lane
+# Product Triangle — Open-Engine Parity & Equal-Peer Split
 
-This repository is the **public** lane of a three-product geometry.
+This repository (`S.E.L.I.N.`) is the **public open-source node distribution** in a three-component architecture governed by the **Zero Founder Privilege** invariant.
 
-| Lane | Name | Repo | Visibility |
-|------|------|------|------------|
-| Private full OS | **Chyren-Aeon** | `chyren-aeon` | Private — owner only |
-| Public RIYU node | **Chyren-Archon** (this repo) | `chyren-selin` | Public |
-| Standalone verifier | **MVPC-X** | `MVPC-X` | Public |
+| Component | Name | Repo | Visibility | Role |
+|---|---|---|---|---|
+| Open-source sovereign node | **S.E.L.I.N. / ARCHON** (this repo) | `S.E.L.I.N` (`chyren-selin`) | Public | Full open-source blueprint any operator runs locally to mint their own independent **RIYU** peer node |
+| Standalone verifier | **MVPC-X** | `MVPC-X` | Public | Independent deterministic claim/proof verifier (runs standalone with zero `S.E.L.I.N.` or `Aeon` installed) |
+| Author's private peer deployment | **Aeon / Chyren** | `Aeon` | Private — owner data only | One equal-privilege private `RIYU` instance holding the author's personal memory, corpus, and local configs — **zero** central orchestration authority over any other node |
 
 ```text
-MVPC-X  ◄── optional local CLI ──  Chyren-Archon (you are here)
+MVPC-X  ◄── optional local CLI ──  S.E.L.I.N. / RIYU (any operator's peer node)
    ▲
-   └── optional local CLI ──  Chyren-Aeon (private, not this repo)
+   └── optional local CLI ──  Aeon (author's private peer node #0, equal standing)
 
-MVPC-X also runs with zero Chyren installed.
+MVPC-X also runs standalone with zero S.E.L.I.N. installed.
 ```
 
-## Public name vs git name
+## Naming Clarity
 
-- **Product / docs name:** Chyren-Archon (ARCHON runtime, SELIN series philosophy)
-- **GitHub repo (current):** `Mega-Therion/chyren-selin`  
-  (Rename to `Chyren-Archon` is optional later; binary may remain `selin`.)
+- **Open-source runtime:** `S.E.L.I.N.` / `ARCHON` (`Mega-Therion/S.E.L.I.N`; binary: `selin`)
+- **Operator's local instance:** `RIYU` (*Reflect-It-Yourself Unit*) — each operator names, owns, and controls their own instance
+- **Author's personal instance:** `Chyren` / `Aeon` — strictly private personal state; never a central server or root authority
 
-## What Archon is
+## What S.E.L.I.N. Provides
 
-- Local-first RIYU: identity basepoint, ADCCL govern loop, three-tier gate, myelin run log
-- Optional formal path: `selin verify-artifact` → local [MVPC-X](https://github.com/Mega-Therion/MVPC-X)
-- **Not** the owner's private AEON memory, research corpus, or personal Chyren
+- Local-first `RIYU` runtime: cryptographic identity basepoint, ADCCL drift control loop, three-tier capability gate, encrypted audit log, `Noise XX` transport, and canonical `RYTT` envelopes
+- Optional deterministic verification: `selin verify-artifact` → local [MVPC-X](https://github.com/Mega-Therion/MVPC-X)
+- Target open-engine parity: core non-personal runtime modules incubated in private staging are upstreamed to `S.E.L.I.N.` so every operator runs an equally capable sovereign node
 
-## Air gap
+## Air Gap
 
-Personal AEON/Chyren data must never land in this tree. See [docs/AIR_GAP_POLICY.md](docs/AIR_GAP_POLICY.md).
+Personal data from any private deployment must never enter this public tree. See [docs/AIR_GAP_POLICY.md](docs/AIR_GAP_POLICY.md).

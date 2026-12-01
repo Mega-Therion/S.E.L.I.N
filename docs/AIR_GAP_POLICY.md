@@ -30,28 +30,30 @@
 #           identity. No two RIYUs are the same. But every RIYU runs the
 #           same SELIN core on the same ARCHON architecture.
 #
-#   AEON    The owner's personal RIYU — the private, full-stack orchestrator
-#           with personal data, API keys, conversation history, vector
-#           embeddings, knowledge graphs, provider configs. AEON is one
-#           specific RIYU. It is the orchestrator of orchestrators,
-#           coordinating other RIYUs across the mesh while keeping its
-#           personal data sovereign.
+#   AEON    The author's personal RIYU — one specific private peer instance
+#           holding the author's own personal data, API keys, conversation
+#           history, vector embeddings, knowledge graphs, and local configs.
+#           ZERO FOUNDER PRIVILEGE: AEON has NO central orchestration role,
+#           NO root override keys, and NO elevated authority over any other
+#           RIYU on the mesh. Coordination across the mesh is performed
+#           exclusively by the leaderless open protocol (S.A.M.O.), never
+#           by any owner node.
 #
 # THE MESH:
 #
 #   ┌─────────┐     ┌─────────┐     ┌─────────┐     ┌─────────┐
-#   │  AEON   │     │  RIYU   │     │  RIYU   │     │  RIYU   │
-#   │ (owner) │     │ (user2) │     │ (user3) │     │ (userN) │
+#   │  RIYU 0 │     │  RIYU 1 │     │  RIYU 2 │     │  RIYU N │
+#   │ (peer)  │     │ (peer)  │     │ (peer)  │     │ (peer)  │
 #   │ private │     │ private │     │ private │     │ private │
 #   └────┬────┘     └────┬────┘     └────┬────┘     └────┬────┘
 #        │               │               │               │
-#        └───────────────┴──── GOVERNANCE ┴───────────────┘
-#                         VERDICTS ONLY
-#                         (χ scores, pass/fail)
+#        └───────────────┴── LEADERLESS ──┴───────────────┘
+#                      GOVERNANCE VERDICTS ONLY
+#                   (χ scores, pass/fail, receipts)
 #
-#   Each node is sovereign. Personal data stays local. Only governance
-#   verdicts cross the mesh. The mesh is a decentralized network of
-#   sovereign units, each tied to a cryptographically protected individual.
+#   Every peer node (including the author's personal instance) holds equal
+#   protocol standing. Personal data stays local. Only governance verdicts
+#   and stripped cryptographic receipts cross the mesh.
 #
 # ─── THE CORE PRINCIPLE ────────────────────────────────────────────────────
 #
@@ -177,22 +179,25 @@
 #   7. Mesh communication between RIYUs is VERDICTS ONLY. Never send
 #      personal data, prompts, or vector data over the mesh.
 #
-# ─── THE ORCHESTRATOR PATTERN ──────────────────────────────────────────────
+# ─── EQUAL-PEER FEDERATION (ZERO FOUNDER PRIVILEGE) ─────────────────────────
 #
-# AEON (the owner's RIYU) is the orchestrator of orchestrators. It
-# coordinates multiple RIYUs across machines, models, and contexts. But
-# it does this by sending GOVERNANCE REQUESTS (govern this prompt) and
-# receiving VERDICTS (χ score, pass/fail), not by sending personal data.
-# Each RIYU on the mesh is sovereign: it has its own identity seal, its own
-# local LLM, its own audit store. It does not need to know anything about
-# any other RIYU's operator to verify an answer's grounding.
+# No single RIYU (including the author's personal AEON deployment) acts as
+# a central orchestrator or root authority over the mesh. Any peer may
+# exchange signed GOVERNANCE REQUESTS and VERDICTS (χ scores, pass/fail,
+# reproducible witness receipts) with other peers over the leaderless
+# protocol, without ever transmitting personal data.
+# Each RIYU on the mesh is an equal, shared-nothing sovereign peer: it has
+# its own identity seal, its own local LLM, and its own encrypted audit
+# store. If the author's node goes permanently offline, every other RIYU
+# continues operating without degradation.
 #
 # This is the architectural insight that makes the air gap possible:
 # verification is a mathematical operation, not a data transfer.
 #
-# The mesh is a decentralized network of sovereign units. Each unit is
-# tied to a cryptographically protected, completely private individual.
-# The mesh shares verdicts. The mesh never shares people.
+# The mesh is a decentralized, leaderless network of equal sovereign peers.
+# Each unit is tied to a cryptographically protected, completely private
+# individual. The mesh shares verifiable verdicts. The mesh never shares
+# people.
 #
 # ═══════════════════════════════════════════════════════════════════════════
 # END OF AIR GAP POLICY — DO NOT MODIFY WITHOUT EXPLICIT OWNER APPROVAL

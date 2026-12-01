@@ -7,6 +7,7 @@ pub mod basepoint;
 pub mod provider;
 pub mod risk;
 pub mod rytt_seal;
+pub mod samo_envelope;
 pub mod three_tier_gate;
 pub mod verifier;
 
