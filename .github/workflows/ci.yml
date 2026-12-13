@@ -36,6 +36,16 @@ jobs:
       - name: Run Tests
         run: cargo test --workspace --all-targets
 
+      - name: Verify canonical wire vectors with independent Python
+        run: python3 verify/verify_standalone.py verify/vectors
+
+      - name: Canonical wire vectors match their generator
+        run: |
+          out="$RUNNER_TEMP/selin-wire-vectors"
+          cargo run -q --locked -p canon --example emit_vectors -- "$out"
+          diff -r verify/vectors/valid "$out/valid"
+          diff -r verify/vectors/invalid "$out/invalid"
+
       # The vector file is printed by the kernel itself. The generator refuses to print it if the kernel's verdict on
       # any row differs from the verdict the row states, and the committed copy must be byte-identical to what this
       # kernel prints. The JS edge gate is held to the same file by test/gate_vectors.test.mjs (Node Edge Tests).
@@ -76,6 +86,9 @@ jobs:
       # test/gate.test.mjs, and test/gate_vectors.test.mjs: the edge gate against every shared gate vector.
       - name: Run node tests
         run: npm test
+
+      - name: Cross-check Python ES6 number rendering against Node
+        run: python3 verify/cross_check_js.py
 
   supply-chain:
     name: Dependency Audit (cargo audit + cargo deny)
