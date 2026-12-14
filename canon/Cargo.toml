@@ -1,0 +1,15 @@
+[package]
+name = "canon"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SELIN canonical JSON (RFC 8785) with fail-closed domain checks"
+
+[dependencies]
+serde_jcs = "0.2"
+serde_json = "1.0"
+ryu-js = "0.2"
+
+[[example]]
+name = "emit_vectors"

@@ -12,3 +12,7 @@ Rules for any agent working here.
 6. Merge policy: squash-only. Cross-agent changes go through a pull request.
 7. Coordination: POST envelopes to the blockBus function. Put the thread id at the start of the title.
 8. If you cannot act, post a Blocker envelope and leave the branch clean.
+
+## Git hygiene — dirty work roll-in (R.W. Yett 2026-12-13)
+
+Pick up every dirty, staged, or untracked path you come across and roll it into the current work — if it is a different story it gets its own commit, but it still lands in this session and on the open pull request. Drop only generated junk, timestamp churn, and local build caches. Explicit paths only; never `git add .` or `git add -A`. End with a clean working tree, a commit SHA, and a PR URL.

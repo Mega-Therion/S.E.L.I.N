@@ -2,6 +2,7 @@
 members = [
     "cli",
     "archon_kernel",
+    "canon",
 ]
 resolver = "2"
 
