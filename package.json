@@ -1,7 +1,7 @@
 {
   "name": "chyren-selin",
   "version": "1.0.0",
-  "description": "![SELIN Hero](Visuals/hero.png)",
+  "description": "Chyren Selin (S.E.L.I.N): the open-source edition of Chyren. Stateless ADCCL gate formula endpoint and verification tooling.",
   "main": "index.mjs",
   "directories": {
     "doc": "docs"
@@ -21,10 +21,6 @@
     "url": "https://github.com/Mega-Therion/S.E.L.I.N/issues"
   },
   "homepage": "https://github.com/Mega-Therion/S.E.L.I.N#readme",
-  "dependencies": {
-    "ai": "^7.0.55",
-    "eve": "^0.71.0"
-  },
   "overrides": {
     "undici": "^8.12.3"
   }

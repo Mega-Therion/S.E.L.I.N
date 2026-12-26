@@ -23,7 +23,22 @@ struct Cli {
 #[derive(Subcommand)]
 enum Commands {
     /// Initialize local RIYU identity basepoint
-    Init,
+    Init {
+        /// Do not prompt. Directives come from --directives, --directives-file or piped stdin
+        /// (default: sovereignty,verifiable-accuracy,anti-drift); the passphrase must be in
+        /// SELIN_DB_PASSPHRASE. Init is also non-interactive when stdin is not a terminal.
+        #[arg(long)]
+        non_interactive: bool,
+        /// Governing directives (comma-separated)
+        #[arg(long, conflicts_with = "directives_file")]
+        directives: Option<String>,
+        /// File containing the governing directives
+        #[arg(long)]
+        directives_file: Option<std::path::PathBuf>,
+        /// Model endpoint (default: http://localhost:11434)
+        #[arg(long)]
+        endpoint: Option<String>,
+    },
     /// Probe the configured model endpoint
     Preflight,
     /// Govern a single prompt through ADCCL
@@ -70,7 +85,20 @@ async fn main() {
     let cli = Cli::parse();
 
     match cli.command {
-        Commands::Init => init::execute_init().await,
+        Commands::Init {
+            non_interactive,
+            directives,
+            directives_file,
+            endpoint,
+        } => {
+            init::execute_init(init::InitOptions {
+                non_interactive,
+                directives,
+                directives_file,
+                endpoint,
+            })
+            .await
+        }
         Commands::Preflight => preflight::execute_preflight().await,
         Commands::Run { prompt } => run::execute_run(&prompt).await,
         Commands::Audit {

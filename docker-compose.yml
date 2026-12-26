@@ -15,6 +15,8 @@ services:
       # REQUIRED: set an API key — the server refuses non-loopback binds without one.
       # Pass via .env file or docker secret: ARCHON_API_KEY=<your-secret>
       ARCHON_API_KEY: "${ARCHON_API_KEY:?ARCHON_API_KEY must be set to run selin-archon in network mode}"
+      # REQUIRED: operator passphrase (>= 8 chars). The audit-store key is derived from it with Argon2id.
+      SELIN_DB_PASSPHRASE: "${SELIN_DB_PASSPHRASE:?SELIN_DB_PASSPHRASE must be set}"
       # The verifier must be independent of the generator (a different model or endpoint),
       # or governance refuses. Example: VERIFIER_MODEL: "qwen2.5:7b". To accept self-verification
       # knowingly (receipts marked self-verified), set SELIN_ALLOW_SELF_VERIFY: "1".

@@ -430,3 +430,117 @@ fn serve_refuses_network_bind_without_api_key() {
     std::io::Read::read_to_string(&mut child.stderr.take().unwrap(), &mut err).unwrap();
     assert!(err.contains("Refusing to bind"), "stderr: {err}");
 }
+
+/// Non-interactive `selin init` succeeds with no TTY and writes a usable encrypted store.
+#[test]
+fn init_non_interactive_without_tty_creates_valid_state() {
+    let home = std::env::temp_dir().join(format!("selin-init-ni-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&home);
+    std::fs::create_dir_all(&home).unwrap();
+    let out = selin()
+        .args([
+            "init",
+            "--non-interactive",
+            "--directives",
+            "sovereignty,verifiable-accuracy",
+            "--endpoint",
+            "http://127.0.0.1:9",
+        ])
+        .env("HOME", &home)
+        .env("SELIN_DB_PASSPHRASE", "correct horse battery")
+        .stdin(std::process::Stdio::null())
+        .output()
+        .expect("run selin init");
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(out.status.success(), "init failed:\n{stdout}\n{stderr}");
+    assert!(
+        stdout.contains("Initialization Complete"),
+        "stdout:\n{stdout}"
+    );
+
+    let bp_path = home.join(".selin").join("basepoint.json");
+    let bp: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&bp_path).expect("basepoint.json written"))
+            .expect("basepoint.json is JSON");
+    assert_eq!(bp["version"], 2);
+    assert_eq!(bp["endpoint"], "http://127.0.0.1:9");
+    assert!(bp["db_key_salt"].as_str().is_some_and(|s| s.len() == 64));
+    assert!(
+        bp.get("db_key").is_none(),
+        "the database key must not be stored"
+    );
+    let seal = bp["seal"].as_str().expect("seal");
+    assert_eq!(seal.len(), 64);
+
+    // The store opens with the same passphrase and holds the identity row.
+    let salt = hex::decode(bp["db_key_salt"].as_str().unwrap()).unwrap();
+    let key = selin::init::derive_db_key("correct horse battery", &salt).unwrap();
+    let conn = rusqlite::Connection::open(home.join(".selin").join("myelin.db")).unwrap();
+    conn.pragma_update(None, "key", &key).unwrap();
+    let stored: String = conn
+        .query_row("SELECT basepoint_seal FROM selin_identity", [], |r| {
+            r.get(0)
+        })
+        .expect("identity row written");
+    assert_eq!(stored, seal);
+    let _ = std::fs::remove_dir_all(&home);
+}
+
+/// Piped stdin with no flags is treated as non-interactive; directives come from the pipe.
+#[test]
+fn init_reads_piped_directives_from_stdin() {
+    use std::io::Write;
+    let home = std::env::temp_dir().join(format!("selin-init-pipe-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&home);
+    std::fs::create_dir_all(&home).unwrap();
+    let mut child = selin()
+        .args(["init", "--endpoint", "http://127.0.0.1:9"])
+        .env("HOME", &home)
+        .env("SELIN_DB_PASSPHRASE", "correct horse battery")
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .expect("spawn selin init");
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(b"piped-directive-a,piped-directive-b\n")
+        .unwrap();
+    let out = child.wait_with_output().unwrap();
+    assert!(
+        out.status.success(),
+        "piped init failed:\n{}\n{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert!(home.join(".selin").join("basepoint.json").exists());
+    let _ = std::fs::remove_dir_all(&home);
+}
+
+/// Non-interactive init without SELIN_DB_PASSPHRASE fails closed instead of prompting.
+#[test]
+fn init_non_interactive_without_passphrase_fails() {
+    let home = std::env::temp_dir().join(format!("selin-init-nopass-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&home);
+    std::fs::create_dir_all(&home).unwrap();
+    let out = selin()
+        .args([
+            "init",
+            "--non-interactive",
+            "--endpoint",
+            "http://127.0.0.1:9",
+        ])
+        .env("HOME", &home)
+        .env_remove("SELIN_DB_PASSPHRASE")
+        .stdin(std::process::Stdio::null())
+        .output()
+        .expect("run selin init");
+    assert!(!out.status.success());
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("SELIN_DB_PASSPHRASE"), "stderr:\n{stderr}");
+    assert!(!home.join(".selin").join("basepoint.json").exists());
+    let _ = std::fs::remove_dir_all(&home);
+}
