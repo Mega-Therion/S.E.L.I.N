@@ -12,18 +12,18 @@
     {
       "id": "clippy-deny-warnings",
       "cmd": "cargo clippy --workspace --all-targets -- -D warnings",
-      "required": false,
-      "slow": true,
+      "required": true,
+      "slow": false,
       "timeout": 3600,
-      "why": "CI runs this with -D warnings. Marked slow because it builds the workspace; NOT observed passing here (the machine is disk-constrained and CLAUDE.md's protocol puts cargo artifacts first in line for reclamation), so it records as SKIPPED, never PASS"
+      "why": "CI runs this with -D warnings. Required and run by the default health receipt, so a clippy regression fails the receipt instead of being skipped"
     },
     {
       "id": "workspace-tests",
       "cmd": "cargo test --workspace --all-targets",
-      "required": false,
-      "slow": true,
+      "required": true,
+      "slow": false,
       "timeout": 3600,
-      "why": "same: builds the workspace. SKIPPED here rather than claimed. ARCHON kernel governance logic is shared with chyren-aeon, so a real regression here is cross-repo"
+      "why": "Required and run by the default health receipt. ARCHON kernel governance logic is shared with chyren-aeon, so a real regression here is cross-repo"
     }
   ],
   "open": [

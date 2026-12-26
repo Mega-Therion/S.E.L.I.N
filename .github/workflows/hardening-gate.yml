@@ -1,0 +1,61 @@
+name: Hardening Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  canary:
+    name: CI canaries (make ci-canary)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2
+        with:
+          tool: cargo-audit
+
+      - name: Formatting
+        run: make ci-canary-fmt
+
+      - name: Clippy (deny warnings)
+        run: make ci-canary-clippy
+
+      - name: Workspace tests
+        run: make ci-canary-test
+
+      - name: Node edge tests
+        run: make ci-canary-node
+
+      - name: Vector parity (wire + gate conformance)
+        run: make ci-canary-vectors
+
+      - name: Dependency audit (cargo audit + npm audit)
+        run: make ci-canary-audit
+
+      - name: Health receipt (default invocation)
+        run: make ci-canary-health
