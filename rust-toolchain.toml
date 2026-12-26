@@ -1,0 +1,5 @@
+# CI installs dtolnay/rust-toolchain@stable. Pinning the channel to "stable" keeps local builds on the
+# same channel as CI. SELIN needs Rust >= 1.89 (aes 0.9.4); current stable is well above that.
+[toolchain]
+channel = "stable"
+components = ["clippy", "rustfmt"]

@@ -104,15 +104,53 @@ pub fn basepoint_path() -> PathBuf {
 }
 
 /// Public entry point. Prints a friendly error instead of panicking on failure.
-pub async fn execute_init() {
-    if let Err(e) = run_init().await {
+/// Options for `selin init`. With no options and a terminal on stdin, init stays interactive.
+#[derive(Debug, Default, Clone)]
+pub struct InitOptions {
+    /// Never prompt; take directives, endpoint and passphrase from flags, stdin or the environment.
+    pub non_interactive: bool,
+    /// Governing directives (comma-separated), used instead of the prompt.
+    pub directives: Option<String>,
+    /// File whose contents are the governing directives.
+    pub directives_file: Option<PathBuf>,
+    /// Model endpoint, used instead of the prompt.
+    pub endpoint: Option<String>,
+}
+
+pub async fn execute_init(opts: InitOptions) {
+    if let Err(e) = run_init(opts).await {
         eprintln!("\n  ✗ Initialization failed: {e}");
         eprintln!("    Nothing was overwritten. Fix the issue above and re-run `selin init`.");
         std::process::exit(1);
     }
 }
 
-async fn run_init() -> Result<(), String> {
+const DEFAULT_DIRECTIVES: &str = "sovereignty,verifiable-accuracy,anti-drift";
+const DEFAULT_ENDPOINT: &str = "http://localhost:11434";
+
+/// Read directives from stdin (piped input). Trailing newlines are dropped.
+fn directives_from_stdin() -> Result<String, String> {
+    use std::io::Read;
+    let mut buf = String::new();
+    std::io::stdin()
+        .read_to_string(&mut buf)
+        .map_err(|e| format!("could not read directives from stdin: {e}"))?;
+    Ok(buf.trim().to_string())
+}
+
+async fn run_init(opts: InitOptions) -> Result<(), String> {
+    use std::io::IsTerminal;
+    if opts.directives.is_some() && opts.directives_file.is_some() {
+        return Err("pass either --directives or --directives-file, not both".into());
+    }
+    // Non-interactive when asked for, when any value flag is given, or when stdin is not a terminal
+    // (piped input, CI, containers). Otherwise the interactive prompts are unchanged.
+    let stdin_is_tty = std::io::stdin().is_terminal();
+    let non_interactive = opts.non_interactive
+        || opts.directives.is_some()
+        || opts.directives_file.is_some()
+        || opts.endpoint.is_some()
+        || !stdin_is_tty;
     println!("╔══════════════════════════════════════════════════════════════╗");
     println!("║     SELIN Series (ARCHON v1.0) — Init Wizard          ║");
     println!("║     Reflect-It-Yourself Unit (RIYU) Sovereign Onboarding     ║");
@@ -172,18 +210,44 @@ async fn run_init() -> Result<(), String> {
     println!("      Enter your governing principles (comma-separated).");
     println!("      These are used to derive your seal; they are NOT stored in plaintext.\n");
 
-    let theme = ColorfulTheme::default();
-    let directives: String = Input::with_theme(&theme)
-        .with_prompt("Directives")
-        .default("sovereignty,verifiable-accuracy,anti-drift".to_string())
-        .interact_text()
-        .map_err(|e| format!("could not read directives: {e}"))?;
+    let (directives, endpoint): (String, String) = if non_interactive {
+        let directives = if let Some(d) = opts.directives.clone() {
+            d
+        } else if let Some(path) = opts.directives_file.as_ref() {
+            fs::read_to_string(path)
+                .map_err(|e| format!("could not read --directives-file {}: {e}", path.display()))?
+        } else if !stdin_is_tty {
+            directives_from_stdin()?
+        } else {
+            String::new()
+        };
+        let directives = directives.trim().to_string();
+        let directives = if directives.is_empty() {
+            DEFAULT_DIRECTIVES.to_string()
+        } else {
+            directives
+        };
+        let endpoint = opts
+            .endpoint
+            .clone()
+            .unwrap_or_else(|| DEFAULT_ENDPOINT.to_string());
+        println!("      Non-interactive init: directives and endpoint taken from flags, stdin or defaults.");
+        (directives, endpoint)
+    } else {
+        let theme = ColorfulTheme::default();
+        let directives: String = Input::with_theme(&theme)
+            .with_prompt("Directives")
+            .default(DEFAULT_DIRECTIVES.to_string())
+            .interact_text()
+            .map_err(|e| format!("could not read directives: {e}"))?;
 
-    let endpoint: String = Input::with_theme(&theme)
-        .with_prompt("Model endpoint")
-        .default("http://localhost:11434".to_string())
-        .interact_text()
-        .map_err(|e| format!("could not read endpoint: {e}"))?;
+        let endpoint: String = Input::with_theme(&theme)
+            .with_prompt("Model endpoint")
+            .default(DEFAULT_ENDPOINT.to_string())
+            .interact_text()
+            .map_err(|e| format!("could not read endpoint: {e}"))?;
+        (directives, endpoint)
+    };
 
     // Step 2: Generate the seal from CSPRNG entropy (was hostname:timestamp).
     println!("\n[2/4] Generating Sovereign Identity Basepoint Seal (CSPRNG + HKDF)…");
@@ -203,6 +267,12 @@ async fn run_init() -> Result<(), String> {
     // Only the random salt is stored; the key itself never touches disk.
     let pass = match std::env::var("SELIN_DB_PASSPHRASE") {
         Ok(p) => p,
+        Err(_) if non_interactive => {
+            return Err(
+                "non-interactive init needs SELIN_DB_PASSPHRASE (at least 8 characters) in the environment"
+                    .into(),
+            );
+        }
         Err(_) => dialoguer::Password::with_theme(&ColorfulTheme::default())
             .with_prompt(
                 "Database passphrase (min 8 chars; needed on every run as SELIN_DB_PASSPHRASE)",

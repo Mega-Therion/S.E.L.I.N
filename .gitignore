@@ -15,6 +15,7 @@ venv/
 # Secrets / local RIYU state
 .env
 .env.*
+!.env.example
 basepoint.json
 *.db
 *.sqlite
