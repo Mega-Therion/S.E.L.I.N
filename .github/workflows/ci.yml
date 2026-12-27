@@ -16,7 +16,7 @@ permissions:
 jobs:
   test:
     name: Build & Test Suite
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -59,7 +59,7 @@ jobs:
 
   docker:
     name: Docker Build Verification
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
     needs: test
     steps:
       - name: Checkout repository
@@ -78,7 +78,7 @@ jobs:
 
   node:
     name: Node Edge Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -95,7 +95,7 @@ jobs:
 
   supply-chain:
     name: Dependency Audit (cargo audit + cargo deny)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
