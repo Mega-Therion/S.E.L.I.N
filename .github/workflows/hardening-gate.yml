@@ -16,7 +16,7 @@ env:
 jobs:
   canary:
     name: CI canaries (make ci-canary)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
