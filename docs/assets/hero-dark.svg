@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="t d">
+<title id="t">SELIN — Private Luminous Meridian</title>
+<desc id="d">A quiet horizon crossed by a single vertical meridian, a small crescent above the horizon, and a geometric meridian dot-circle placeholder at the crossing.</desc>
+<style>
+.n{font-family:'EB Garamond',Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.26em}
+.p{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:9px;letter-spacing:.22em}
+</style>
+<rect width="1280" height="420" fill="#0C0E11"/>
+<line x1="96" y1="236" x2="1184" y2="236" stroke="#CFCBC2" stroke-width="1" stroke-opacity=".72"/>
+<line x1="640" y1="54" x2="640" y2="352" stroke="#CFCBC2" stroke-width="1" stroke-opacity=".72"/>
+<path d="M812 118a26 26 0 1 0 0 44a20 26 0 1 1 0-44z" fill="#5E748B"/>
+<g id="seal-placeholder" data-seal-status="placeholder" aria-label="Geometric meridian dot-circle placeholder">
+<circle cx="640" cy="236" r="8.5" fill="#0C0E11" stroke="#CFCBC2" stroke-width="1"/>
+<line x1="640" y1="229" x2="640" y2="243" stroke="#CFCBC2" stroke-width=".8"/>
+<circle cx="640" cy="236" r="1.6" fill="#CFCBC2"/>
+</g>
+<text x="640" y="382" text-anchor="middle" class="n" fill="#CFCBC2">SELIN</text>
+<rect x="612" y="392" width="56" height="16" rx="2" fill="none" stroke="#CFCBC2" stroke-width=".75" stroke-opacity=".6"/>
+<text x="641.5" y="403.5" text-anchor="middle" class="p" fill="#CFCBC2">PRIVATE</text>
+</svg>
