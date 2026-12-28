@@ -109,8 +109,20 @@ PII_CONTENT_PATTERNS = [
     (re.compile(r'AKIA[0-9A-Z]{16}'), "aws_key"),
     # Email addresses
     (re.compile(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'), "email"),
-    # Private IPs with ports (infrastructure disclosure)
-    (re.compile(r'\b(?:10|172|192)\.\d{1,3}\.\d{1,3}\.\d{1,3}(?::\d+)?\b'), "private_ip"),
+    # Non-public IPs with optional ports (infrastructure disclosure):
+    # RFC1918 10/8 + 172.16-31 + 192.168/16, link-local 169.254/16 (cloud metadata),
+    # CGNAT 100.64/10, loopback 127/8.
+    (
+        re.compile(
+            r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
+            r"|172\.(?:1[6-9]|2[0-9]|3[01])\.\d{1,3}\.\d{1,3}"
+            r"|192\.168\.\d{1,3}\.\d{1,3}"
+            r"|169\.254\.\d{1,3}\.\d{1,3}"
+            r"|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}"
+            r"|127\.\d{1,3}\.\d{1,3}\.\d{1,3})(?::\d+)?\b"
+        ),
+        "private_ip",
+    ),
 ]
 
 
@@ -218,7 +230,7 @@ def check_file(filepath, result):
                 pass  # Not valid JSON, content scan is sufficient
 
     except Exception as e:
-        result.warn(f"Could not scan {filepath}: {e}")
+        result.block(f"Could not scan {filepath}: {e}")
 
 
 def check_archive(archive_path, result):
@@ -252,9 +264,9 @@ def check_archive(archive_path, result):
                                 pass
 
     except tarfile.ReadError:
-        result.warn(f"Could not read archive: {archive_path}")
+        result.block(f"Could not read archive (treating as unsafe): {archive_path}")
     except Exception as e:
-        result.warn(f"Error scanning archive: {e}")
+        result.block(f"Error scanning archive (treating as unsafe): {e}")
 
 
 def check_import_safety(data):
@@ -289,6 +301,7 @@ def check_path(path):
 
     if not path.exists():
         print(f"  ✗ Path does not exist: {path}")
+        result.block(f"Path does not exist — refusing (fail closed): {path}")
         return result, 2
 
     if path.is_file():
@@ -309,6 +322,7 @@ def check_path(path):
                     check_file(fpath, result)
     else:
         print(f"  ✗ Unknown path type: {path}")
+        result.block(f"Unknown path type — refusing (fail closed): {path}")
         return result, 2
 
     return result, 0
@@ -331,6 +345,9 @@ def main():
     if args.check:
         result, code = check_path(args.check)
         print(result.report())
+        if code != 0:
+            # Scan error — exit 2 per contract: treat as unsafe, fail closed.
+            sys.exit(code)
         if not result.safe:
             print("\n  ╔══════════════════════════════════════════════════════════════╗")
             print("  ║  IMPORT REFUSED — personal data from AEON detected.        ║")
@@ -344,6 +361,9 @@ def main():
     elif args.check_dir:
         result, code = check_path(args.check_dir)
         print(result.report())
+        if code != 0:
+            # Scan error — exit 2 per contract: treat as unsafe, fail closed.
+            sys.exit(code)
         if not result.safe:
             print("\n  ╔══════════════════════════════════════════════════════════════╗")
             print("  ║  IMPORT REFUSED — personal data from AEON detected.        ║")
